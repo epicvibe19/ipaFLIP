@@ -1,0 +1,23 @@
+name: DolphinKit
+options: {deploymentTarget: {iOS: "16.0"}}
+targets:
+  DolphinKit:
+    type: application
+    platform: iOS
+    sources: [Sources, Assets.xcassets]
+    scheme: {}
+    info:
+      path: Info.plist
+      properties:
+        UILaunchScreen: {}
+        NSBluetoothAlwaysUsageDescription: Поиск BLE-устройств
+        NSCameraUsageDescription: Сканирование QR и фонарик
+        NFCReaderUsageDescription: Чтение NDEF-тегов
+    entitlements:
+      path: App.entitlements
+      properties:
+        com.apple.developer.nfc.readersession.formats: [NDEF]
+    settings:
+      PRODUCT_BUNDLE_IDENTIFIER: dev.example.dolphinkit
+      ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+      TARGETED_DEVICE_FAMILY: "1"
