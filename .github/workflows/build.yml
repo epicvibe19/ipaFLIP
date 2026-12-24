@@ -1,0 +1,12 @@
+name: ipa
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - run: brew install xcodegen && xcodegen
+      - run: xcodebuild -project DolphinKit.xcodeproj -scheme DolphinKit -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO
+      - run: mkdir Payload && cp -r build/Build/Products/Release-iphoneos/DolphinKit.app Payload/ && zip -r DolphinKit.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with: {name: DolphinKit, path: DolphinKit.ipa}
